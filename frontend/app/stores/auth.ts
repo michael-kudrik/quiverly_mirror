@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import {defineStore} from 'pinia'
+import {ref, computed} from 'vue'
 
 export const useAuthStore = defineStore(
     'auth',
@@ -16,13 +16,14 @@ export const useAuthStore = defineStore(
             username.value = null
             avatarUrl.value = null
             useCookie('auth').value = null
+            clearNuxtData();
             return navigateTo('/login')
         }
 
         async function login(u: string, p: string) {
             const data = await api<{ token: string; username: string }>('/api/auth/login', {
                 method: 'POST',
-                body: { username: u, password: p }
+                body: {username: u, password: p}
             })
             token.value = data.token
             username.value = data.username
@@ -30,7 +31,8 @@ export const useAuthStore = defineStore(
             try {
                 const profile = await api<{ avatarUrl?: string }>('/api/v1/user/me')
                 avatarUrl.value = profile.avatarUrl || null
-            } catch (e) {}
+            } catch (e) {
+            }
 
             return navigateTo('/')
         }
@@ -38,12 +40,12 @@ export const useAuthStore = defineStore(
         async function register(u: string, p: string, e: string) {
             await api('/api/v1/user', {
                 method: 'POST',
-                body: { username: u, password: p, email: e }
+                body: {username: u, password: p, email: e}
             })
             return navigateTo('/login')
         }
 
-        return { token, username, avatarUrl, isLoggedIn, login, logout, register }
+        return {token, username, avatarUrl, isLoggedIn, login, logout, register}
     },
     {
         persist: {
