@@ -1,15 +1,12 @@
 /*noinspection CssUnknownTarget*/
 @import "tailwindcss";
 
-@plugin 'daisyui'
-{
-
+@plugin 'daisyui' {
 }
 @theme {
-    --font-logo: 'ryan-bt', "serif";
-    --font-sans: 'questrial', "sans-serif";
+    --font-logo: "Ronda", "serif";
+    --font-sans: "questrial", "sans-serif";
 }
-
 
 @plugin "daisyui/theme" {
     name: "quiverly";
@@ -46,7 +43,6 @@
     --noise: 0;
 }
 
-
 @plugin "daisyui/theme" {
     name: "quiverly-dark";
     default: false;
@@ -81,4 +77,3 @@
     --depth: 0;
     --noise: 0;
 }
-
