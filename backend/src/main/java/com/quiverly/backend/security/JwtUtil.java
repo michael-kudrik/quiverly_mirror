@@ -27,7 +27,7 @@ public class JwtUtil {
 
     //username
     public String extractUsername(String token) {
-        return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload().getSubject();
+        return parseClaims(token).getSubject();
     }
 
     //validate
@@ -41,7 +41,7 @@ public class JwtUtil {
     }
 
     public boolean isExpired(String token) {
-        Date exp = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload().getExpiration();
+        Date exp = parseClaims(token).getExpiration();
         return exp.before(new Date());
     }
 
