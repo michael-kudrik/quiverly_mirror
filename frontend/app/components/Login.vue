@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref} from 'vue';
-import {SurfboardLine} from '@mingcute/vue';
+import {SurfboardRegular} from '@mingcute/vue/core-regular';
 
 const authStore = useAuthStore();
 const username = ref('');
@@ -27,7 +27,7 @@ async function handleLogin() {
       <div class="card card-border text-base-content bg-base-100 w-96">
         <div class="card-body">
           <div class="flex items-center justify-center">
-            <SurfboardLine size="32" color="oklch(39% 0.07 227.392)"/>
+            <SurfboardRegular size="32" color="oklch(39% 0.07 227.392)"/>
           </div>
           <h2 class="card-title justify-center font-logo text-3xl">Quiverly</h2>
 

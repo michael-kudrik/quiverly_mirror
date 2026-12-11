@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import {AddLine, CloseMediumFill} from "@mingcute/vue"
+import {AddRegular} from "@mingcute/vue/core-regular"
+import {CloseMediumFilled} from "@mingcute/vue/core-filled"
 import {useSurfboards, SURFBOARD_TYPES, type SurfBoard} from "~/composables/useSurfboards"
 import SurfboardDetailModal from "~/components/SurfboardDetailModal.vue"
 import Compressor from "compressorjs"
@@ -164,7 +165,7 @@ function compressImage(file: File): Promise<Blob | File> {
     <div class="modal-box relative">
       <div class="absolute right-2 top-2">
         <button class="cursor-pointer" popovertarget="add-board-modal" popovertargetaction="hide">
-          <CloseMediumFill/>
+          <CloseMediumFilled/>
         </button>
       </div>
       <h3 class="font-bold text-lg text-center">New Board</h3>
@@ -218,7 +219,7 @@ function compressImage(file: File): Promise<Blob | File> {
   <div class="fixed bottom-10 right-6 z-50 tooltip tooltip-left tooltip-accent" data-tip="New Board">
     <button data-cuelume-toggle class="btn btn-circle btn-accent drop-shadow-lg drop-shadow-accent/50"
             popovertarget="add-board-modal">
-      <AddLine></AddLine>
+      <AddRegular />
     </button>
   </div>
 </template>

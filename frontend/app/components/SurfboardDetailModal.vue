@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref, computed, watch, reactive} from 'vue'
-import {CloseMediumFill} from '@mingcute/vue'
+import {CloseMediumFilled} from '@mingcute/vue/core-filled'
 import type {SurfBoard, SurfboardImage} from '~/composables/useSurfboards'
 import {getImageUrl, SURFBOARD_TYPES} from '~/composables/useSurfboards'
 import Compressor from 'compressorjs'
@@ -248,7 +248,7 @@ function handleDeleteImage(imageId: number) {
          class="modal-box relative max-w-3xl w-full max-h-[85vh] my-auto p-6 bg-base-100 rounded-box shadow-xl">
       <!--      close button-->
       <button class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" @click="$emit('close')">
-        <CloseMediumFill/>
+        <CloseMediumFilled/>
       </button>
 
       <!--      modal-->

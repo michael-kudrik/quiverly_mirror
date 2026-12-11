@@ -13,7 +13,10 @@ function handleLogout() {
 <template>
   <nav class="navbar bg-base-100 shadow-sm px-4">
     <div class="navbar-start">
-      <NuxtLink to="/" class="btn btn-ghost text-3xl font-logo">Quiverly</NuxtLink>
+      <NuxtLink to="/" class="btn btn-ghost text-3xl font-logo gap-2">
+        <QuiverlyLogo class="h-8 w-8 shrink-0" />
+        <span>Quiverly</span>
+      </NuxtLink>
     </div>
 
     <div class="navbar-center">
