@@ -1,7 +1,8 @@
-import {bind} from "cuelume";
+import {bind, setTheme} from "cuelume";
 
 export default defineNuxtPlugin(() => {
-    bind()
+  setTheme("mech");
+  bind();
 })
 
 
