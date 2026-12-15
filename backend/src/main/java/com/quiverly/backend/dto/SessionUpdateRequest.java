@@ -1,5 +1,6 @@
 package com.quiverly.backend.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import java.time.LocalDate;
@@ -17,7 +18,10 @@ public class SessionUpdateRequest {
 
     private String notes;
 
+    @JsonFormat(pattern = "hh:mm a")
     private LocalTime endTime;
+
+    @JsonFormat(pattern = "hh:mm a")
     private LocalTime startTime;
 
     private LocalDate sessionDate;
