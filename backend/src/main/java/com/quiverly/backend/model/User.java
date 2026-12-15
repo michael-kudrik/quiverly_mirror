@@ -48,7 +48,7 @@ public class User {
     @SuppressWarnings("unused")
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
     @JsonIgnore
-    private final List<Surfboard> surfboards = new ArrayList<>();
+    private List<Surfboard> surfboards = new ArrayList<>();
 
     public User() {
     }
