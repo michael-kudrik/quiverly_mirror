@@ -57,6 +57,8 @@ public class SecurityConfig {
                             .requestMatchers("/api/v1/user/**").hasRole("ADMIN")
                             // allow access of uploads directory
                             .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
+                            .requestMatchers("/api/v1/surfspot/**").authenticated() // for surf spots
+                            .requestMatchers("/api/v1/session/**").authenticated() // for surf sessions
                             //all else requires authentication
                             .anyRequest().authenticated()
                     )
