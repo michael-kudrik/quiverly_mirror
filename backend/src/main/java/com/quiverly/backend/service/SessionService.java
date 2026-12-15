@@ -30,7 +30,7 @@ public class SessionService {
         this.surfboardRepository = surfboardRepository;
     }
 
-    public List<Session> getSessionByUser(Long userId) {
+    public List<Session> getSessionsByUser(Long userId) {
         return sessionRepository.findAllByUserIdOrderBySessionDateDescStartTimeDesc(
             userId
         );
@@ -100,7 +100,7 @@ public class SessionService {
                 );
             if (!surfboard.getOwner().getUsername().equals(username)) {
                 throw new AccessDeniedException(
-                    "You do not have permisson to use this board"
+                    "You do not have permission to use this board"
                 );
             }
             session.setSurfboard(surfboard);

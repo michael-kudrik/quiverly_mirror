@@ -3,7 +3,6 @@ package com.quiverly.backend.model;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -38,7 +37,7 @@ public class Session {
     @JsonFormat(pattern = "hh:mm a")
     private LocalTime endTime;
 
-    private boolean fun = true;
+    private Boolean fun = true;
 
     @Column(columnDefinition = "TEXT")
     private String notes;
@@ -55,7 +54,7 @@ public class Session {
         this.id = id;
     }
 
-    public boolean isFun() {
+    public Boolean isFun() {
         return fun;
     }
 
